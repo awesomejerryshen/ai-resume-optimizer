@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Optimizer - Land Your Dream Job</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎯 AI Resume Optimizer</h1>
+                <p class="subtitle">Land your dream job with AI-enhanced resumes</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="export-btn">📥 Export Resume</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Resume Input Section -->
+            <section class="section input-section">
+                <h2>📄 Upload Your Resume</h2>
+                <div class="input-grid">
+                    <div class="input-box">
+                        <label for="resume-text">Resume Text</label>
+                        <textarea id="resume-text" placeholder="Paste your resume here or upload a file..."></textarea>
+                        <input type="file" id="resume-file" accept=".txt,.pdf" style="display: none;">
+                        <button class="btn btn-secondary" id="upload-btn">📁 Upload File</button>
+                    </div>
+                    <div class="input-box">
+                        <label for="job-description">Target Job Description</label>
+                        <textarea id="job-description" placeholder="Paste the job description you're applying for..."></textarea>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="analyze-btn">🤖 Analyze & Optimize</button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="section results-section" id="results-section" style="display: none;">
+                <div class="results-grid">
+                    <!-- Score Card -->
+                    <div class="score-card">
+                        <h3>Overall Score</h3>
+                        <div class="score-circle" id="score-circle">
+                            <span class="score-value" id="score-value">0</span>
+                        </div>
+                        <p class="score-label" id="score-label">Analyzing...</p>
+                    </div>
+
+                    <!-- Analysis Details -->
+                    <div class="analysis-card">
+                        <h3>📊 Detailed Analysis</h3>
+                        <div class="analysis-items" id="analysis-items">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <!-- Improvements -->
+                    <div class="improvements-card">
+                        <h3>💡 AI Suggestions</h3>
+                        <div class="improvements-list" id="improvements-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Match Section -->
+            <section class="section skills-section" id="skills-section" style="display: none;">
+                <h2>🎯 Skills Match Analysis</h2>
+                <div class="skills-grid">
+                    <div class="skills-column">
+                        <h3>✅ Matched Skills</h3>
+                        <div class="skills-list" id="matched-skills">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                    <div class="skills-column">
+                        <h3>❌ Missing Skills</h3>
+                        <div class="skills-list" id="missing-skills">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resume Templates Section -->
+            <section class="section templates-section">
+                <h2>📝 Professional Resume Templates</h2>
+                <p class="section-description">Premium templates to make your resume stand out</p>
+                <div class="templates-grid">
+                    <div class="template-card free">
+                        <div class="template-badge">FREE</div>
+                        <div class="template-preview"></div>
+                        <h4>Modern Clean</h4>
+                        <p>Clean and professional design</p>
+                        <button class="btn btn-primary">Use Template</button>
+                    </div>
+                    <div class="template-card free">
+                        <div class="template-badge">FREE</div>
+                        <div class="template-preview"></div>
+                        <h4>Professional</h4>
+                        <p>Classic corporate style</p>
+                        <button class="btn btn-primary">Use Template</button>
+                    </div>
+                    <div class="template-card premium">
+                        <div class="template-badge">PRO</div>
+                        <div class="template-preview"></div>
+                        <h4>Executive</h4>
+                        <p>Premium executive design</p>
+                        <button class="btn btn-secondary" onclick="showUpgradeModal()">Upgrade</button>
+                    </div>
+                    <div class="template-card premium">
+                        <div class="template-badge">PRO</div>
+                        <div class="template-preview"></div>
+                        <h4>Creative</h4>
+                        <p>Stand out from the crowd</p>
+                        <button class="btn btn-secondary" onclick="showUpgradeModal()">Upgrade</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Job Recommendations -->
+            <section class="section jobs-section">
+                <h2>💼 Recommended Jobs</h2>
+                <p class="section-description">AI-curated job opportunities matching your profile</p>
+                <div class="jobs-grid" id="jobs-grid">
+                    <!-- Dynamic content -->
+                </div>
+            </section>
+
+            <!-- Interview Prep -->
+            <section class="section interview-section">
+                <h2>🎤 AI Interview Prep</h2>
+                <div class="interview-grid">
+                    <div class="interview-box">
+                        <h3>Generate Interview Questions</h3>
+                        <textarea id="interview-context" placeholder="Describe the position you're interviewing for..."></textarea>
+                        <button class="btn btn-primary" id="generate-questions-btn">🤖 Generate Questions</button>
+                    </div>
+                    <div class="interview-results" id="interview-results">
+                        <h3>Interview Questions</h3>
+                        <div class="questions-list" id="questions-list">
+                            <p>Enter job context to generate tailored interview questions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <p class="footer-text">Made with ❤️ using AI | <a href="https://github.com/awesomejerryshen/ai-resume-optimizer" target="_blank">GitHub</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div class="modal" id="upgrade-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upgrade to Pro ✨</h2>
+                <button class="close-btn" id="close-upgrade-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="pricing-card featured">
+                    <h3>Pro Plan</h3>
+                    <div class="price">$9<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>✅ Unlimited AI analyses</li>
+                        <li>✅ Resume templates</li>
+                        <li>✅ Export to PDF</li>
+                        <li>✅ Priority support</li>
+                        <li>✅ Interview coaching</li>
+                        <li>✅ Cover letter generator</li>
+                    </ul>
+                    <button class="btn btn-primary">Start Free Trial</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$49<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>✅ Everything in Pro</li>
+                        <li>✅ Team collaboration</li>
+                        <li>✅ API access</li>
+                        <li>✅ Custom branding</li>
+                        <li>✅ Bulk processing</li>
+                        <li>✅ Dedicated support</li>
+                    </ul>
+                    <button class="btn btn-secondary">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="storage.js"></script>
+    <script src="api.js"></script>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
